@@ -1,14 +1,11 @@
 'use client';
 
 import { audioManager, BACKGROUND_MUSIC_SRC } from '@/lib/audio-manager';
-import { Envelope } from '@/components/shared/Envelope';
+import { useLenis } from '@/components/providers/SmoothScrollProvider';
 
-interface HeroProps {
-  onStartReading?: () => void;
-  hasReadLetter?: boolean;
-}
+export function Hero() {
+  const { lenis } = useLenis();
 
-export function Hero({ onStartReading, hasReadLetter = false }: HeroProps) {
   const handleStartReading = () => {
     // Start background music
     try {
@@ -18,9 +15,14 @@ export function Hero({ onStartReading, hasReadLetter = false }: HeroProps) {
       console.error('Failed to start audio playback:', error);
     }
 
-    // Trigger parent callback to open letter modal
-    if (onStartReading) {
-      onStartReading();
+    // Smooth scroll to Letter section
+    const letterSection = document.querySelector('#letter-section') as HTMLElement;
+    if (letterSection && lenis) {
+      lenis.scrollTo(letterSection, {
+        offset: 0,
+        duration: 1.6,
+        easing: (t: number) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
+      });
     }
   };
 
@@ -72,13 +74,6 @@ export function Hero({ onStartReading, hasReadLetter = false }: HeroProps) {
           </div>
         </div>
       </div>
-
-      {/* Envelope - Only shown if letter hasn't been read yet */}
-      {!hasReadLetter && (
-        <div className="absolute bottom-20 right-8 hidden lg:block">
-          <Envelope isOpen={false} onToggle={() => {}} />
-        </div>
-      )}
     </section>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { Hero } from "@/components/features/hero/Hero";
 import { Letter } from "@/components/features/letter";
@@ -91,25 +90,10 @@ const timelineItems = [
 ];
 
 export default function HomePage() {
-  const [isLetterOpen, setIsLetterOpen] = useState(false);
-  const [hasReadLetter, setHasReadLetter] = useState(false);
-
-  const handleCloseLetterAndContinue = () => {
-    setIsLetterOpen(false);
-    setHasReadLetter(true); // Mark letter as read - envelope will never return
-  };
-
   return (
     <PageWrapper>
-      <Hero 
-        onStartReading={() => setIsLetterOpen(true)} 
-        hasReadLetter={hasReadLetter}
-      />
-      <Letter 
-        content={sampleLetterContent} 
-        isOpen={isLetterOpen}
-        onClose={handleCloseLetterAndContinue}
-      />
+      <Hero />
+      <Letter content={sampleLetterContent} />
       <Gallery items={memoryGalleryItems} />
       <Timeline items={timelineItems} />
       <Ending 
